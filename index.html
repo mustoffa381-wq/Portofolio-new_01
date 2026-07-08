@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Danang | Data Analyst & Excel Specialist Portfolio</title>
+    <style>
+        /* --- FIGMA DESIGN TOKENS (VARIABLES) --- */
+        :root {
+            --bg-color: #0f172a;       /* Slate Dark Blue */
+            --card-bg: #1e293b;        /* Light Slate Blue */
+            --accent-teal: #14b8a6;    /* Teal Excel-Vibe */
+            --accent-green: #10b981;   /* Emerald Green Status */
+            --text-main: #f8fafc;      /* White-grey text */
+            --text-muted: #94a3b8;     /* Muted grey text */
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- GLOBAL & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        /* --- ANIMASI ENTRANCE EFFECT --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- NAVBAR SECTION --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 7.5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .logo span { color: var(--accent-teal); }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero-text h1 span { color: var(--accent-teal); }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-teal);
+            color: var(--bg-color);
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.5);
+            background-color: #0dd3be;
+        }
+
+        .hero-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Trendy blob outline */
+            border: 4px solid var(--accent-teal);
+            box-shadow: 0 0 30px rgba(20, 184, 166, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .hero-img:hover {
+            border-radius: 50%;
+            transform: scale(1.03);
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+        .section-title span { color: var(--accent-teal); }
+
+        .portfolio-showcase {
+            display: flex;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-showcase:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-teal);
+        }
+
+        .portfolio-img-box {
+            flex: 1.2;
+            overflow: hidden;
+            background-color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .portfolio-img-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-showcase:hover .portfolio-img-box img {
+            transform: scale(1.02);
+        }
+
+        .portfolio-desc {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.1);
+            color: var(--accent-teal);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .portfolio-desc h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-desc p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .features-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: "✔";
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* --- RESPONSIVE LAYOUT (MOBILE OPTIMIZED) --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 6rem;
+            }
+            .nav-container { padding: 1rem 5%; }
+            nav { display: none; } /* Simpel untuk portofolio awal */
+            .portfolio-showcase { flex-direction: column; }
+            .portfolio-desc { padding: 1.5rem; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-img { width: 240px; height: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Danang<span>.Data</span></div>
+            <nav>
+                <a href="#tentang">Tentang</a>
+                <a href="#portfolio">Portofolio</a>
+                <a href="#kontak">Hubungi Saya</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTAINER UTAMA -->
+    <main class="container">
+        
+        <!-- HERO SECTION -->
+        <section class="hero" id="tentang">
+            <div class="hero-text">
+                <h1>Halo, Saya Muhammad Danang. <br><span>Data Analyst & Excel Specialist</span></h1>
+                <p>Mahasiswa S1 Matematika Murni Universitas Jember. Saya mengkombinasikan logika matematis yang ketat dengan keahlian pengolahan data terstruktur untuk membangun otomasi operasional bisnis Anda.</p>
+                <a href="#portfolio" class="btn">Lihat Portofolio</a>
+            </div>
+            <div class="hero-img-container">
+                <!-- Foto Profil Anda -->
+                <img src="WhatsApp Image 2026-07-01 at 15.24.06.jpeg" alt="Muhammad Danang" class="hero-img">
+            </div>
+        </section>
+
+        <hr style="border: 0; border-top: 1px solid #334155; margin: 5rem 0;">
+
+        <!-- PORTFOLIO SECTION -->
+        <section id="portfolio">
+            <h2 class="section-title">Project <span>Pilihan</span></h2>
+            
+            <div class="portfolio-showcase">
+                <!-- Screenshot Tabel Excel Anda -->
+                <div class="portfolio-img-box">
+                    <img src="Screenshot 2026-07-02 115646.png" alt="Sistem Kontrol Gudang Excel">
+                </div>
+                
+                <div class="portfolio-desc">
+                    <span class="tag">Inventory & Data Processing</span>
+                    <h3>Sistem Kontrol Stok Gudang Otomatis</h3>
+                    <p>Sistem manajemen kontrol inventaris gudang berbasis komputasi logika tabel yang dirancang presisi untuk memantau siklus barang masuk, keluar, dan risiko kehabisan stok secara waktu nyata.</p>
+                    
+                    <ul class="features-list">
+                        <li>Integrasi Formula data antar-sheet menggunakan rumus <code>=SUMIF</code>.</li>
+                        <li>Logika deteksi otomatis batas aman stok menggunakan fungsi <code>=IF</code>.</li>
+                        <li>Sistem peringatan visual instan (Warna Merah/Hijau) melalui Conditional Formatting.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- START PROYEK 2: DASHBOARD FINANSIAL (LAYOUT SELANG-SELING) -->
+<div class="portfolio-showcase" style="margin-top: 4rem;">
+    <!-- Bagian Deskripsi Teks di Kiri -->
+    <div class="portfolio-desc">
+        <span class="tag">Financial & Business Intelligence</span>
+        <h3>Dashboard Analisis Tren Penjualan & Profit Bisnis</h3>
+        <p>Pengembangan sistem analitik tingkat lanjut yang mengintegrasikan data transaksi harian dengan pemetaan margin profit untuk menghasilkan wawasan keuangan strategis secara real-time.</p>
+        
+        <ul class="features-list">
+            <li>Sinkronisasi data multi-tabel menggunakan fungsi komputasi =VLOOKUP secara presisi.</li>
+            <li>Visualisasi interaktif tren omzet berkala menggunakan kombinasi dinamis Pivot Charts.</li>
+            <li>Fitur filtrasi performa bisnis instan menggunakan kontrol Slicers interaktif.</li>
+        </ul>
+    </div>
+
+    <!-- Tempat Gambar Screenshot Proyek Kedua di Kanan -->
+    <div class="portfolio-img-box">
+        <img src="Screenshot 2026-07-02 115802.png" alt="Dashboard Profit Bisnis Excel">
+    </div>
+</div>
+<!-- END PROYEK 2 -->
+
+<!-- START PROYEK 3: DATA SCIENCE / R (LAYOUT ZIG-ZAG KEMBALI KANAN-KIRI) -->
+<div class="portfolio-showcase" style="margin-top: 4rem;">
+    <!-- Tempat Gambar Grafik Output R di Kiri -->
+    <div class="portfolio-img-box">
+        <img src="30e49655-638c-4bf7-bf48-1e8d07b60dc3.png" alt="Pemodelan Regresi Poisson R Output">
+    </div>
+
+    <!-- Bagian Deskripsi Teks di Kanan -->
+    <div class="portfolio-desc">
+        <span class="tag">Data Science & Statistical Modeling</span>
+        <h3>Pemodelan Tren Data Cacah Menggunakan Regresi Poisson</h3>
+        <p>Analisis prediktif tingkat lanjut yang mengekstrak data historis barang keluar gudang secara harian untuk memodelkan laju pergerakan distribusi inventaris menggunakan bahasa pemrograman R.</p>
+        
+        <ul class="features-list">
+            <li>Pemodelan matematika menggunakan fungsi glm() dengan keluarga distribusi Poisson(family=poisson).</li>
+            <li>Uji signifikansi parameter tren waktu (t) untuk mendeteksi arah laju permintaan pasar secara objektif.</li>
+            <li>Visualisasi komparatif grafik data aktual vs kurva estimasi prediksi berbasis library ggplot2.</li>
+        </ul>
+    </div>
+</div>
+<!-- END PROYEK 3 -->
+        </section>
+
+        <section id="kontak">
+            <h2 class="section-title">Hubungi <span>Saya</span></h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem;">Jika Anda tertarik untuk bekerja sama atau memiliki pertanyaan, jangan ragu untuk menghubungi saya melalui email atau media sosial berikut:</p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="mailto:muh.danag5@gmail.com" class="btn">Kirim Email</a>
+                <a href="https://www.linkedin.com/in/muhammad-danang-3816533b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn">LinkedIn</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid #334155; margin-top: 5rem;">
+        &copy; 2026 Muhammad Danang. Dioptimalkan untuk Projects.co.id.
+    </footer>
+
+</body>
+</html>
